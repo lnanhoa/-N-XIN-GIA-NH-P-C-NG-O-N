@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đơn gia nhập Công đoàn – Groupe SEB Việt Nam</title>
+<style>
+:root{--ink:#202938;--muted:#667085;--line:#d8dee8;--accent:#174a7e;--bg:#f3f6fa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Arial,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);padding:22px max(20px,calc((100% - 1120px)/2))}
+header h1{margin:0 0 4px;font-size:22px;color:var(--accent)}
+header p{margin:0;color:var(--muted)}
+main{max-width:1120px;margin:28px auto;padding:0 18px;display:grid;grid-template-columns:minmax(300px, .9fr) minmax(420px,1.1fr);gap:22px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;box-shadow:0 3px 14px #1d35570a}
+h2{font-size:17px;margin:0 0 18px}
+.field{margin-bottom:14px}
+label{display:block;font-weight:600;font-size:13px;margin-bottom:6px}
+input,select{width:100%;padding:10px 11px;border:1px solid #cbd5e1;border-radius:7px;font:inherit;background:#fff}
+input:focus,select:focus{outline:2px solid #b9d5ef;border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seg{display:flex;gap:8px}
+.seg label{flex:1;margin:0;font-weight:400;font-size:15px}
+.seg input{position:absolute;opacity:0;width:0;height:0}
+.seg span{display:block;text-align:center;padding:10px 0;border:1px solid #cbd5e1;border-radius:7px;cursor:pointer}
+.seg input:checked+span{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.seg input:focus-visible+span{outline:2px solid #b9d5ef}
+.date-combo{position:relative}
+.date-combo #dob{padding-right:42px}
+.date-combo button{position:absolute;right:4px;top:50%;transform:translateY(-50%);background:none;padding:6px 8px;font-size:16px;line-height:1}
+.date-combo button:hover{background:#e8eef5}
+.date-combo #dobPicker{position:absolute;right:0;bottom:0;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+button{border:0;border-radius:7px;padding:11px 14px;font-weight:700;cursor:pointer}
+.primary{background:var(--accent);color:white}.secondary{background:#e8eef5;color:#20344b}
+.hint{font-size:12px;color:var(--muted);margin-top:12px}
+.paper{padding:34px 38px;min-height:700px;border:1px solid #e1e5eb;background:white;color:#111;font-family:"Times New Roman",serif;font-size:16px;line-height:1.55}
+.paper .center{text-align:center}.paper .bold{font-weight:bold}.paper h3{text-align:center;font-size:19px;margin:22px 0 10px}
+.paper .to{margin:18px 0 24px}.paper .details p{margin:10px 0}.paper .body{margin-top:25px;text-align:justify}.paper .signature{text-align:right;margin-top:40px;margin-right:18px}
+.paper .detail-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.paper .entry{display:flex;align-items:baseline;gap:4px;min-width:0}
+.paper .entry-label{white-space:nowrap}
+.paper .value{display:inline-block;flex:1;min-width:0;border-bottom:1px dotted #555;padding:0 3px;min-height:20px}
+.paper .wide{flex:1.6}.paper .narrow{flex:.75}.paper .full{grid-column:1/-1}
+@media(max-width:850px){main{grid-template-columns:1fr}.paper{padding:26px 20px}}
+@page{size:A4 portrait;margin:18mm 18mm 18mm 18mm}
+.signature{min-height:125px}
+.signature-slot{height:58px;display:flex;justify-content:flex-end;align-items:center;margin:5px 0 0}
+.signature-slot img{max-width:190px;max-height:58px;object-fit:contain;display:block}
+.signature-text{font-family:"Segoe Script","Brush Script MT",cursive;font-size:27px;font-style:italic;line-height:1.2}
+@media print{body{background:#fff}header,.form-panel,.actions,.hint,.preview-panel>h2{display:none!important}main{display:block;margin:0;padding:0;max-width:none}.preview-panel{border:0;padding:0;box-shadow:none}.paper{box-sizing:border-box;width:100%;min-height:0;border:0;padding:0;font-size:12pt;page-break-inside:avoid}.signature{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Đơn gia nhập Công đoàn</h1>
+  <p>Groupe SEB Việt Nam · Điền thông tin và xuất đơn</p>
+</header>
+<main>
+<section class="panel form-panel">
+<h2>Thông tin người làm đơn</h2>
+<div class="grid">
+<div class="field"><label for="name">Họ và tên</label><input id="name" placeholder="Nhập họ và tên"></div>
+<div class="field"><label>Giới tính</label><div class="seg" id="gender"><label><input type="radio" name="gender" value="Nam"><span>Nam</span></label><label><input type="radio" name="gender" value="Nữ"><span>Nữ</span></label></div></div>
+</div>
+<div class="grid">
+<div class="field"><label for="dob">Ngày sinh</label><div class="date-combo"><input id="dob" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY"><button type="button" id="dobBtn" title="Chọn trên lịch" aria-label="Chọn ngày sinh trên lịch">📅</button><input type="date" id="dobPicker" tabindex="-1" aria-hidden="true"></div></div>
+<div class="field"><label for="ethnicity">Dân tộc</label><input id="ethnicity" list="ethnicityList" value="Kinh"><datalist id="ethnicityList"><option>Kinh</option><option>Tày</option><option>Thái</option><option>Mường</option><option>Khơ-me</option><option>Hoa</option><option>Nùng</option><option>Mông</option><option>Dao</option><option>Chăm</option></datalist></div>
+</div>
+<div class="field"><label for="cccd">Số Căn cước/CCCD</label><input id="cccd" inputmode="numeric" maxlength="12" placeholder="12 chữ số"></div>
+<div class="field"><label for="hometown">Quê quán</label><input id="hometown" placeholder="Nhập quê quán"></div>
+<div class="field"><label for="address">Nơi ở hiện nay</label><input id="address" placeholder="Nhập địa chỉ hiện tại"></div>
+<div class="grid">
+<div class="field"><label for="phone">Số điện thoại</label><input id="phone" type="tel" inputmode="tel" maxlength="11" placeholder="Nhập số điện thoại"></div>
+<div class="field"><label for="email">Email</label><input id="email" type="email" placeholder="name@example.com"></div>
+</div>
+<div class="field"><label for="position">Vị trí công việc đang làm</label><input id="position" placeholder="Nhập chức danh/vị trí"></div>
+<div class="grid">
+<div class="field"><label for="place">Nơi lập đơn</label><input id="place" value="TP. Hồ Chí Minh" placeholder="Tỉnh/thành phố"></div>
+<div class="field"><label for="signDate">Ngày lập đơn</label><input id="signDate" type="date"></div>
+</div>
+<hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+<h2 style="margin-bottom:12px">Chữ ký người làm đơn</h2>
+<div class="field"><label for="signatureMode">Hình thức chữ ký</label>
+<select id="signatureMode">
+<option value="none">Để trống (ký tay sau khi in)</option>
+<option value="image">Chèn ảnh chữ ký</option>
+<option value="typed">Chữ ký dạng chữ (gõ tên)</option>
+</select></div>
+<div class="field" id="signatureImageField" style="display:none">
+<label for="signatureImage">Tải ảnh chữ ký (PNG nền trong suốt được khuyến nghị)</label>
+<input id="signatureImage" type="file" accept="image/png,image/jpeg,image/webp">
+<p class="hint">Nên dùng ảnh chữ ký đã xóa nền sẵn. Ảnh sẽ được co vừa vùng ký và giữ tỷ lệ.</p>
+</div>
+<div class="field" id="typedSignatureField" style="display:none">
+<label for="typedSignature">Tên hiển thị làm chữ ký</label>
+<input id="typedSignature" placeholder="Để trống sẽ dùng họ và tên ở trên">
+</div>
+<div class="actions">
+<button class="primary" type="button" onclick="exportWord()">Xuất Word (.docx)</button>
+<button class="secondary" type="button" onclick="exportPDF()">Xuất PDF</button>
+<button class="secondary" type="button" onclick="resetForm()">Xóa thông tin</button>
+</div>
+<p class="hint">Bấm “Xuất Word (.docx)” hoặc “Xuất PDF” để tải tệp về thư mục tải xuống mặc định (Downloads) của trình duyệt. Các trường để trống sẽ được giữ thành dòng trống trong đơn.</p>
+</section>
+
+<section class="panel preview-panel">
+<h2>Xem trước đơn</h2>
+<div class="paper" id="document">
+<div class="center bold">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</div>
+<div class="center bold">Độc lập - Tự do - Hạnh phúc</div>
+<div class="center"><span style="display:inline-block;width:240px;border-bottom:1px solid #111"></span></div>
+<h3>ĐƠN XIN GIA NHẬP CÔNG ĐOÀN</h3>
+<div class="to"><span class="bold">Kính gửi:</span> Ban Chấp hành Công đoàn cơ sở Công ty Cổ phần Groupe SEB Việt Nam</div>
+<div class="details">
+<p class="detail-row"><span class="entry"><span class="entry-label">- Tôi tên là:</span> <span class="value wide" data-field="name"></span></span><span class="entry"><span class="entry-label">Nam/nữ:</span> <span class="value narrow" data-field="gender"></span></span></p>
+<p class="detail-row"><span class="entry"><span class="entry-label">- Sinh ngày:</span> <span class="value" data-field="dob"></span></span><span class="entry"><span class="entry-label">Dân tộc:</span> <span class="value" data-field="ethnicity"></span></span></p>
+<p class="detail-row"><span class="entry full"><span class="entry-label">- Số Căn cước/CCCD:</span> <span class="value" data-field="cccd"></span></span></p>
+<p class="detail-row"><span class="entry full"><span class="entry-label">- Quê quán:</span> <span class="value" data-field="hometown"></span></span></p>
+<p class="detail-row"><span class="entry full"><span class="entry-label">- Nơi ở hiện nay:</span> <span class="value" data-field="address"></span></span></p>
+<p class="detail-row"><span class="entry"><span class="entry-label">- Số điện thoại:</span> <span class="value" data-field="phone"></span></span><span class="entry"><span class="entry-label">Email:</span> <span class="value" data-field="email"></span></span></p>
+<p>- Nơi làm việc hiện nay: Công ty Cổ phần Groupe SEB Việt Nam</p>
+<p class="detail-row"><span class="entry full"><span class="entry-label">- Vị trí công việc đang làm:</span> <span class="value" data-field="position"></span></span></p>
+</div>
+<div class="body">
+<p>Sau khi tìm hiểu Điều lệ Công đoàn Việt Nam, tôi tán thành và tự nguyện làm đơn gia nhập tổ chức Công đoàn Việt Nam.</p>
+<p>Khi là đoàn viên của Công đoàn Việt Nam, tôi xin hứa: thực hiện tốt nhiệm vụ, quyền hạn của đoàn viên; chấp hành sự phân công của tổ chức, các quy định của Điều lệ Công đoàn Việt Nam, chủ trương, nghị quyết của tổ chức công đoàn, đóng đoàn phí đầy đủ.</p>
+</div>
+<div class="signature">
+<p style="font-style:italic"><span data-field="place"></span>, ngày <span data-field="day"></span> tháng <span data-field="month"></span> năm <span data-field="year"></span></p>
+<p class="bold">Người làm đơn</p>
+<div class="signature-slot" id="signatureSlot"></div>
+<p>(Ký, ghi rõ họ tên)</p>
+<p style="margin-top:10px" class="bold" data-field="name"></p>
+</div>
+</div>
+</section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+<script>
+const ids=['name','dob','ethnicity','cccd','hometown','address','phone','email','position','place','signDate'];
+const defaults={ethnicity:'Kinh',place:'TP. Hồ Chí Minh'};
+let signatureDataUrl='';
+function val(id){return document.getElementById(id).value.trim()}
+function todayISO(){const d=new Date();return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+function fieldValue(f){
+ if(f==='gender'){const c=document.querySelector('input[name="gender"]:checked');return c?c.value:'';}
+ if(f==='day'||f==='month'||f==='year'){
+   const [y,m,d]=(val('signDate')||'').split('-');
+   // Theo NĐ 30/2020: ngày < 10 và tháng 1, 2 ghi thêm số 0; tháng 3–12 không có số 0
+   return f==='day'?(d||''):f==='month'?(m?(+m<3?m:String(+m)):''):(y||'');
+ }
+ return val(f);
+}
+function update(){
+ document.querySelectorAll('[data-field]').forEach(el=>{el.textContent=fieldValue(el.dataset.field);});
+ renderSignature();
+}
+// Tự thêm dấu "/" khi gõ ngày sinh
+document.getElementById('dob').addEventListener('input',e=>{
+ const d=e.target.value.replace(/\D/g,'').slice(0,8);
+ e.target.value=d.length>4?`${d.slice(0,2)}/${d.slice(2,4)}/${d.slice(4)}`:d.length>2?`${d.slice(0,2)}/${d.slice(2)}`:d;
+ if(d.length===8) dobPicker.value=`${d.slice(4)}-${d.slice(2,4)}-${d.slice(0,2)}`;
+});
+// Nút lịch: mở bộ chọn ngày, chọn xong điền về ô ngày sinh
+const dobPicker=document.getElementById('dobPicker');
+dobPicker.max=todayISO();
+document.getElementById('dobBtn').addEventListener('click',()=>{
+ if(!dobPicker.value) dobPicker.value='1995-01-01'; // mở sẵn ở khoảng năm hay gặp, đỡ phải lùi từ năm nay
+ try{dobPicker.showPicker();}catch(e){dobPicker.focus();dobPicker.click();}
+});
+dobPicker.addEventListener('change',()=>{
+ const [y,m,d]=dobPicker.value.split('-');
+ if(y){document.getElementById('dob').value=`${d}/${m}/${y}`;update();}
+});
+['cccd','phone'].forEach(id=>document.getElementById(id).addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'');}));
+document.querySelectorAll('input[name="gender"]').forEach(r=>r.addEventListener('change',update));
+document.getElementById('signDate').value=todayISO();
+function renderSignature(){
+ const mode=val('signatureMode');
+ const slot=document.getElementById('signatureSlot');
+ slot.innerHTML='';
+ if(mode==='image' && signatureDataUrl){
+   const img=document.createElement('img'); img.src=signatureDataUrl; img.alt='Chữ ký'; slot.appendChild(img);
+ } else if(mode==='typed' && (val('typedSignature')||val('name'))){
+   const span=document.createElement('span'); span.className='signature-text'; span.textContent=val('typedSignature')||val('name'); slot.appendChild(span);
+ }
+ document.getElementById('signatureImageField').style.display=mode==='image'?'block':'none';
+ document.getElementById('typedSignatureField').style.display=mode==='typed'?'block':'none';
+}
+ids.forEach(id=>document.getElementById(id).addEventListener('input',update));
+document.getElementById('signatureMode').addEventListener('change',renderSignature);
+document.getElementById('typedSignature').addEventListener('input',renderSignature);
+document.getElementById('signatureImage').addEventListener('change',e=>{
+ const file=e.target.files && e.target.files[0];
+ if(!file){signatureDataUrl='';renderSignature();return;}
+ if(!file.type.startsWith('image/')){alert('Vui lòng chọn tệp ảnh hợp lệ.');return;}
+ const reader=new FileReader();
+ reader.onload=()=>{signatureDataUrl=reader.result;renderSignature();};
+ reader.readAsDataURL(file);
+});
+function resetForm(){
+ ids.forEach(id=>document.getElementById(id).value=defaults[id]||'');
+ document.getElementById('signDate').value=todayISO();
+ dobPicker.value='';
+ document.querySelectorAll('input[name="gender"]').forEach(r=>r.checked=false);
+ document.getElementById('signatureMode').value='none';
+ document.getElementById('signatureImage').value='';
+ document.getElementById('typedSignature').value='';
+ signatureDataUrl='';
+ update();
+}
+// Tên file: GSVN_DXGNCD_<HoTenKhongDau> (vd: GSVN_DXGNCD_DoanHuuVinh)
+function exportName(){
+ const name=val('name').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D')
+   .split(/\s+/).filter(Boolean).map(w=>w[0].toUpperCase()+w.slice(1)).join('').replace(/[^A-Za-z0-9]/g,'');
+ return ['GSVN','DXGNCD',name].filter(Boolean).join('_');
+}
+// Dựng file Word .docx thật (Office Open XML) bằng thư viện docx
+function buildDocx(D,v){
+ const {Document,Paragraph,TextRun,ImageRun,AlignmentType,TabStopType,LeaderType,BorderStyle}=D;
+ const FONT='Times New Roman',SIZE=26; // 13pt
+ const W=9866; // bề rộng vùng chữ: A4 (11906) trừ lề 2 x 18mm (1020)
+ const MID=4750;
+ const t=(text,o={})=>new TextRun({text,font:FONT,size:SIZE,...o});
+ const dots=()=>new TextRun({text:'\t',font:FONT,size:SIZE});
+ const lineP=(children,tabs)=>new Paragraph({children,spacing:{before:80,after:80,line:300},
+   tabStops:tabs.map(p=>({type:p===W?TabStopType.RIGHT:TabStopType.LEFT,position:p,leader:LeaderType.DOT}))});
+ const val=x=>x?t(' '+x+' '):t(' ');
+ // 1 dòng 2 ô: "- Nhãn1: giá trị ..... Nhãn2: giá trị ....."
+ const row2=(l1,v1,l2,v2)=>lineP([t(l1),val(v1),dots(),t('  '+l2),val(v2),dots()],[MID,W]);
+ const row1=(l,x)=>lineP([t(l),val(x),dots()],[W]);
+ const blank=s=>s||'.....';
+ const sig=[];
+ if(v.signatureImage){
+   sig.push(new Paragraph({alignment:AlignmentType.RIGHT,indent:{right:500},children:[new ImageRun({data:v.signatureImage.data,transformation:{width:v.signatureImage.width,height:v.signatureImage.height}})]}));
+ } else if(v.typedSignature){
+   sig.push(new Paragraph({alignment:AlignmentType.RIGHT,indent:{right:500},spacing:{before:120,after:120},children:[new TextRun({text:v.typedSignature,font:'Segoe Script',size:40,italics:true})]}));
+ } else {
+   sig.push(new Paragraph({children:[]}),new Paragraph({children:[]}),new Paragraph({children:[]}));
+ }
+ const right=(children,o={})=>new Paragraph({alignment:AlignmentType.RIGHT,indent:{right:500},...o,children});
+ return new Document({
+   creator:'Đơn gia nhập Công đoàn',title:'Đơn xin gia nhập Công đoàn',
+   styles:{default:{document:{run:{font:FONT,size:SIZE}}}},
+   sections:[{
+     properties:{page:{size:{width:11906,height:16838},margin:{top:1020,bottom:1020,left:1020,right:1020}}},
+     children:[
+       new Paragraph({alignment:AlignmentType.CENTER,children:[t('CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM',{bold:true})]}),
+       new Paragraph({alignment:AlignmentType.CENTER,indent:{left:3200,right:3200},spacing:{after:60},
+         border:{bottom:{style:BorderStyle.SINGLE,size:6,color:'000000',space:4}},children:[t('Độc lập - Tự do - Hạnh phúc',{bold:true})]}),
+       new Paragraph({alignment:AlignmentType.CENTER,spacing:{before:400,after:300},children:[t('ĐƠN XIN GIA NHẬP CÔNG ĐOÀN',{bold:true,size:30})]}),
+       new Paragraph({spacing:{after:240},children:[t('Kính gửi: ',{bold:true}),t('Ban Chấp hành Công đoàn cơ sở Công ty Cổ phần Groupe SEB Việt Nam')]}),
+       row2('- Tôi tên là:',v.name,'Nam/nữ:',v.gender),
+       row2('- Sinh ngày:',v.dob,'Dân tộc:',v.ethnicity),
+       row1('- Số Căn cước/CCCD:',v.cccd),
+       row1('- Quê quán:',v.hometown),
+       row1('- Nơi ở hiện nay:',v.address),
+       row2('- Số điện thoại:',v.phone,'Email:',v.email),
+       new Paragraph({spacing:{before:80,after:80,line:300},children:[t('- Nơi làm việc hiện nay: Công ty Cổ phần Groupe SEB Việt Nam')]}),
+       row1('- Vị trí công việc đang làm:',v.position),
+       new Paragraph({alignment:AlignmentType.JUSTIFIED,spacing:{before:300,after:120,line:330},children:[t('Sau khi tìm hiểu Điều lệ Công đoàn Việt Nam, tôi tán thành và tự nguyện làm đơn gia nhập tổ chức Công đoàn Việt Nam.')]}),
+       new Paragraph({alignment:AlignmentType.JUSTIFIED,spacing:{after:120,line:330},children:[t('Khi là đoàn viên của Công đoàn Việt Nam, tôi xin hứa: thực hiện tốt nhiệm vụ, quyền hạn của đoàn viên; chấp hành sự phân công của tổ chức, các quy định của Điều lệ Công đoàn Việt Nam, chủ trương, nghị quyết của tổ chức công đoàn, đóng đoàn phí đầy đủ.')]}),
+       right([t(`${blank(v.place)}, ngày ${blank(v.day)} tháng ${blank(v.month)} năm ${blank(v.year)}`,{italics:true})],{spacing:{before:400},keepNext:true}),
+       right([t('Người làm đơn',{bold:true})],{keepNext:true}),
+       ...sig,
+       right([t('(Ký, ghi rõ họ tên)',{italics:true})],{keepNext:true}),
+       right([t(v.name||'',{bold:true})],{spacing:{before:120}}),
+     ]
+   }]
+ });
+}
+// Đọc ảnh chữ ký -> bytes + kích thước vừa khung 190x58px (giữ tỷ lệ)
+function loadSignatureImage(dataUrl){
+ return new Promise((res,rej)=>{
+   const img=new Image();
+   img.onload=()=>{
+     // Vẽ lại qua canvas -> PNG để Word đọc được mọi định dạng (kể cả webp)
+     const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;
+     c.getContext('2d').drawImage(img,0,0);
+     const bin=atob(c.toDataURL('image/png').split(',')[1]);const data=new Uint8Array(bin.length);
+     for(let i=0;i<bin.length;i++)data[i]=bin.charCodeAt(i);
+     const s=Math.min(190/img.naturalWidth,58/img.naturalHeight,1);
+     res({data,width:Math.round(img.naturalWidth*s),height:Math.round(img.naturalHeight*s)});
+   };
+   img.onerror=rej;img.src=dataUrl;
+ });
+}
+async function exportWord(){
+ update();
+ if(typeof docx==='undefined'){
+   alert('Không tải được công cụ xuất Word. Vui lòng kiểm tra kết nối internet rồi thử lại.');
+   return;
+ }
+ const v={};
+ ['name','gender','dob','ethnicity','cccd','hometown','address','phone','email','position','place','day','month','year'].forEach(f=>v[f]=fieldValue(f));
+ const mode=val('signatureMode');
+ if(mode==='image'&&signatureDataUrl){try{v.signatureImage=await loadSignatureImage(signatureDataUrl);}catch(e){}}
+ if(mode==='typed')v.typedSignature=val('typedSignature')||val('name');
+ const blob=await docx.Packer.toBlob(buildDocx(docx,v));
+ const url=URL.createObjectURL(blob);const a=document.createElement('a');
+ a.href=url;a.download=exportName()+'.docx';document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+async function exportPDF(){
+ update();
+ const target=document.getElementById('document');
+ if(typeof html2pdf==='undefined'){
+   alert('Không tải được công cụ xuất PDF. Vui lòng kiểm tra kết nối internet rồi thử lại.');
+   return;
+ }
+ const options={
+   margin:[18,18,18,18],
+   filename:exportName()+'.pdf',
+   image:{type:'jpeg',quality:0.98},
+   html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff'},
+   jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}
+ };
+ await html2pdf().set(options).from(target).save();
+}
+update();
+</script>
+</body>
+</html>
